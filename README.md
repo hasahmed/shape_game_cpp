@@ -42,6 +42,11 @@ g++ -std=c++17 -o main main.cpp `pkg-config --cflags glfw3` -I./shapegame/deps -
 
 6. Run it from the command line with `./main` (`./main.exe` in MSYS2 on windows)
 
+When using a ZIP built from this source tree, keep `shapegame/shaders/`
+beside your executable (for example, `main` and `shapegame/shaders/default.vert`).
+The engine reads `default.vert` and `default.frag` at startup. Examples built
+in `bin/` use the repository's `shaders/` folder.
+
 If you run into issues feel free to open an issue on github or send me an [email](https://hasanyahmed.com/contact/)
 
 
@@ -1004,6 +1009,11 @@ Build with address sanitizers
 
 `./bin/main.test`
 
+
+To check that the default shaders travel with the library, run
+`make dist-zip-mac` or `make dist-zip-linux`, then
+`python3 tests/test_shader_dist.py`. The test uses a temporary directory and
+does not open a window.
 
 Bear Clang help https://github.com/rizsotto/bear
 
