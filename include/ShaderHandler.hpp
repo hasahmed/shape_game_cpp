@@ -1,8 +1,14 @@
 #pragma once
-#include "shapegl.hpp"
+#include <string>
+
 namespace shapegame {
+    class ShaderHandler {
+    public:
+        struct Sources {
+            std::string vertex;
+            std::string fragment;
+        };
 
-
-    class ShaderHandler{
+        static Sources loadDefaults();
     };
 }

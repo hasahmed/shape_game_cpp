@@ -32,8 +32,8 @@ shapegame::GLHandlerImpl::GLHandlerImpl(IWindow *window, Scene &scene) :
     //compile and link shaders
     //------------------------------------------------------------------------
     //vert
-    std::string _vert_shader = FileUtil::read(std::string(PROJECT_ROOT) + "shaders/default.vert");
-    const char *vertex_shader = _vert_shader.c_str();
+    const auto shaders = ShaderHandler::loadDefaults();
+    const char *vertex_shader = shaders.vertex.c_str();
 
     GLuint vs = glCreateShader(GL_VERTEX_SHADER);
     GLCALL(glShaderSource(vs, 1, &vertex_shader, NULL));
@@ -42,8 +42,7 @@ shapegame::GLHandlerImpl::GLHandlerImpl(IWindow *window, Scene &scene) :
     //end vert
 
     //frag
-    std::string _frag_shader = FileUtil::read(std::string(PROJECT_ROOT) + "shaders/default.frag");
-    const char *fragment_shader = _frag_shader.c_str();
+    const char *fragment_shader = shaders.fragment.c_str();
     GLuint fs = glCreateShader(GL_FRAGMENT_SHADER);
     GLCALL(glShaderSource(fs, 1, &fragment_shader, NULL));
     GLCALL(glCompileShader(fs));

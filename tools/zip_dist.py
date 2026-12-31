@@ -13,6 +13,8 @@ ZIP_DIST = 'zip-dist'
 
 def create_archive():
 	with zipfile.ZipFile(ARCH_NAME, 'w') as dist_zip:
+		for name in ('default.vert', 'default.frag'):
+			dist_zip.write(os.path.join('shaders', name), os.path.join('shapegame', 'shaders', name))
 		os.chdir(util.DIST_PATH)
 		for root, dirs, files in os.walk('.'): #every file in dist-libs
 			for file in files:
